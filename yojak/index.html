@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Feedback & Support Portal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#e0f2fe,#dbeafe);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:800px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+h1{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.instructions{
+    background:#fee2e2;
+    border-left:6px solid #dc2626;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.instructions h3{
+    color:#b91c1c;
+    margin-bottom:12px;
+}
+
+.instructions p{
+    color:#444;
+    line-height:1.6;
+    margin-bottom:6px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+select,
+textarea,
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+}
+
+select:focus,
+textarea:focus,
+input:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+textarea{
+    height:180px;
+    resize:vertical;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.success{
+    text-align:center;
+    color:green;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.note{
+    margin-top:15px;
+    text-align:center;
+    color:#666;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#888;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>📩 Student Feedback & Support Portal</h1>
+
+<p class="subtitle">
+विद्यार्थी अभिप्राय आणि सहाय्य पोर्टल
+</p>
+
+<div class="instructions">
+
+<h3>⚠ Important Instructions / महत्त्वाच्या सूचना</h3>
+
+<p><b>English</b></p>
+
+<p>1. Select the teacher or mentor you want to send feedback to.</p>
+<p>2. Write your feedback, suggestion, concern, or question clearly.</p>
+<p>3. If you would like a response, you may include your personal details.</p>
+<p>4. Name, Centre Name, and Birth Date are optional unless instructed otherwise.</p>
+<p>5. If you prefer privacy, you may submit feedback without identifying yourself.</p>
+<p>6. Please be respectful, honest, and use appropriate language.</p>
+<p>7. Do not submit false, abusive, or harmful messages.</p>
+<p>8. Click <b>"Send Feedback"</b> when you are finished.</p>
+
+<br>
+
+<p><b>मराठी</b></p>
+
+<p>१. ज्या शिक्षकांना किंवा मार्गदर्शकांना अभिप्राय पाठवायचा आहे त्यांचे नाव निवडा.</p>
+<p>२. तुमचा अभिप्राय, सूचना, अडचण किंवा प्रश्न स्पष्टपणे लिहा.</p>
+<p>३. तुम्हाला उत्तर हवे असल्यास तुमची वैयक्तिक माहिती देऊ शकता.</p>
+<p>४. नाव, केंद्राचे नाव आणि जन्मतारीख देणे ऐच्छिक आहे, जोपर्यंत संस्थेकडून वेगळ्या सूचना दिलेल्या नसतील.</p>
+<p>५. गोपनीयता हवी असल्यास तुम्ही तुमची ओळख न देता अभिप्राय पाठवू शकता.</p>
+<p>६. कृपया नम्र, प्रामाणिक आणि योग्य भाषा वापरा.</p>
+<p>७. खोटी, अपमानास्पद किंवा हानिकारक माहिती पाठवू नका.</p>
+<p>८. संदेश पूर्ण झाल्यावर <b>"Send Feedback"</b> बटणावर क्लिक करा.</p>
+
+</div>
+
+<label for="teacher">
+Select Teacher / Mentor / शिक्षक किंवा मार्गदर्शक निवडा
+</label>
+
+<select id="teacher">
+    <option value="">Select...</option>
+    <option value="ngo_member_1">NGO Member 1</option>
+    <option value="ngo_member_2">NGO Member 2</option>
+    <option value="ngo_member_3">NGO Member 3</option>
+    <option value="ngo_member_4">NGO Member 4</option>
+    <option value="ngo_member_5">NGO Member 5</option>
+</select>
+</select>
+
+<label for="fullname">
+Full Name (Optional) / पूर्ण नाव (ऐच्छिक)
+</label>
+
+<input
+type="text"
+id="fullname"
+placeholder="Enter your full name">
+
+<label for="centre">
+Centre Name (Optional) / केंद्राचे नाव (ऐच्छिक)
+</label>
+
+<input
+type="text"
+id="centre"
+placeholder="Enter your centre name">
+
+<label for="dob">
+Birth Date (Optional) / जन्मतारीख (ऐच्छिक)
+</label>
+
+<input
+type="date"
+id="dob">
+
+<label for="message">
+Your Feedback / तुमचा अभिप्राय
+</label>
+
+<textarea
+id="message"
+placeholder="Write your feedback, concern, suggestion, or question here...">
+</textarea>
+
+<button onclick="sendMessage()">
+Send Feedback
+</button>
+
+<button
+    onclick="window.location.href='checkreply.html'"
+    style="background:#16a34a; margin-top:12px;">
+    Check Reply
+</button>
+
+
+<div id="successMessage" class="success"></div>
+
+<p class="note">
+You may include your personal details if you would like a response.<br>
+तुम्हाला उत्तर हवे असल्यास तुम्ही तुमची वैयक्तिक माहिती देऊ शकता.
+</p>
+
+<div class="footer">
+Feedback submitted through this portal will be reviewed by the concerned teacher, mentor, or organization.<br>
+या पोर्टलद्वारे पाठवलेला अभिप्राय संबंधित शिक्षक, मार्गदर्शक किंवा संस्थेकडून पाहिला जाईल.
+</div>
+
+
+<br><br>
+
+<a href="login.html"> Teacher Login</a> 
+
+
+
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCPqgfk2VvZHCDki7JQjiMFq5QP-KCkcCE",
+  authDomain: "yojak-a1d48.firebaseapp.com",
+  projectId: "yojak-a1d48",
+  storageBucket: "yojak-a1d48.firebasestorage.app",
+  messagingSenderId: "792519065578",
+  appId: "1:792519065578:web:e6129c66ec6a96effebc93"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+console.log("✅ Firestore Connected!");
+window.sendMessage = async function () {
+
+    const teacher = document.getElementById("teacher").value;
+    const fullname = document.getElementById("fullname").value;
+    const centre = document.getElementById("centre").value;
+    const dob = document.getElementById("dob").value;
+    const message = document.getElementById("message").value;
+
+    // Validation
+    if (teacher === "Select...") {
+        alert("Please select a teacher.");
+        return;
+    }
+
+    if (message.trim() === "") {
+        alert("Please enter your feedback.");
+        return;
+    }
+
+    try {
+
+        
+await addDoc(collection(db, "messages"), {
+    teacher,
+    fullname,
+    centre,
+    dob,
+    message,
+
+    reply: "",
+    replied: false,
+
+    timestamp: serverTimestamp()
+});
+
+
+
+        document.getElementById("successMessage").innerHTML =
+            "✅ Thank you! Your feedback has been submitted successfully.";
+
+        // Clear the form
+        document.getElementById("teacher").selectedIndex = 0;
+        document.getElementById("fullname").value = "";
+        document.getElementById("centre").value = "";
+        document.getElementById("dob").value = "";
+        document.getElementById("message").value = "";
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Failed to submit feedback.");
+
+    }
+
+}
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Teacher Reply</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#e0f2fe,#dbeafe);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+}
+
+.card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+h1{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.result{
+    margin-top:30px;
+    padding:20px;
+    border-radius:12px;
+    background:#f8fafc;
+    border-left:5px solid #2563eb;
+    display:none;
+    line-height:1.8;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+}
+
+.footer a{
+    text-decoration:none;
+    color:#2563eb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>Check Teacher Reply</h1>
+
+<p class="subtitle">
+Enter the same details you used while submitting feedback.
+</p>
+
+<label>Full Name</label>
+<input type="text" id="fullname">
+
+<label>Centre Name</label>
+<input type="text" id="centre">
+
+<label>Date of Birth</label>
+<input type="date" id="dob">
+
+<button onclick="checkReply()">
+Check Reply
+</button>
+
+<div id="result" class="result"></div>
+
+<div class="footer">
+<a href="index.html">← Back to Student Portal</a>
+</div>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+query,
+where,
+getDocs
+}
+from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCPqgfk2VvZHCDki7JQjiMFq5QP-KCkcCE",
+  authDomain: "yojak-a1d48.firebaseapp.com",
+  projectId: "yojak-a1d48",
+  storageBucket: "yojak-a1d48.firebasestorage.app",
+  messagingSenderId: "792519065578",
+  appId: "1:792519065578:web:e6129c66ec6a96effebc93"
+};
+
+
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.checkReply = async function(){
+
+const fullname=document.getElementById("fullname").value.trim();
+const centre=document.getElementById("centre").value.trim();
+const dob=document.getElementById("dob").value;
+
+const result=document.getElementById("result");
+
+const q=query(
+
+collection(db,"messages"),
+
+where("fullname","==",fullname),
+
+where("centre","==",centre),
+
+where("dob","==",dob)
+
+);
+
+const querySnapshot=await getDocs(q);
+
+if(querySnapshot.empty){
+
+result.style.display="block";
+
+result.innerHTML="<b>❌ No feedback found.</b>";
+
+return;
+
+}
+
+querySnapshot.forEach((doc)=>{
+
+const data=doc.data();
+
+result.style.display="block";
+
+if(!data.replied){
+
+result.innerHTML=`
+<h3>⏳ Awaiting Reply</h3>
+Your teacher hasn't replied yet.
+`;
+
+}
+
+else{
+
+result.innerHTML=`
+
+<h3>✅ Teacher Reply</h3>
+
+<b>Your Feedback</b>
+
+<p>${data.message}</p>
+
+<br>
+
+<b>Teacher's Reply</b>
+
+<p>${data.reply}</p>
+
+`;
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
+

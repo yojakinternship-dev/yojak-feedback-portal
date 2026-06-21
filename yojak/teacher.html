@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Feedback Review Portal</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#e0f2fe,#dbeafe);
+    padding:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+h1{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:25px;
+}
+
+.dashboard-info{
+    background:#dbeafe;
+    border-left:6px solid #2563eb;
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:25px;
+}
+
+.dashboard-info h3{
+    color:#1e40af;
+    margin-bottom:10px;
+}
+
+.dashboard-info p{
+    color:#444;
+    line-height:1.6;
+}
+
+.search-box{
+    margin-bottom:20px;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.feedback-card{
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+.feedback-header{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.badge{
+    background:#dcfce7;
+    color:#166534;
+    padding:6px 12px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.student-details{
+    line-height:1.8;
+    color:#444;
+    margin-bottom:15px;
+}
+
+.message-box{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    border-left:5px solid #2563eb;
+    line-height:1.7;
+    margin-bottom:15px;
+}
+
+textarea{
+    width:100%;
+    height:100px;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    resize:none;
+}
+
+textarea:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+button{
+    margin-top:12px;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.reply-box{
+    display:none;
+    margin-top:15px;
+    background:#dcfce7;
+    color:#166534;
+    padding:15px;
+    border-radius:10px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#888;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>📩 Teacher Feedback Review Portal</h1>
+
+<p class="subtitle">
+Teacher & Mentor Dashboard
+</p>
+
+<div class="dashboard-info">
+
+<h3>📋 Review Student Feedback</h3>
+
+<p>
+This dashboard allows teachers and mentors to review
+student feedback, concerns, suggestions and questions
+submitted through the Student Feedback & Support Portal.
+</p>
+
+</div>
+
+<div class="search-box">
+<input
+type="text"
+id="searchInput"
+placeholder="Search feedback...">
+</div>
+
+<div id="feedbackContainer"></div>
+
+<div class="footer">
+Student feedback submitted through the portal will appear here.
+</div>
+
+</div>
+
+</div>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import {
+    getFirestore,
+    collection,
+    getDocs,
+    doc,
+    updateDoc
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCPqgfk2VvZHCDki7JQjiMFq5QP-KCkcCE",
+    authDomain: "yojak-a1d48.firebaseapp.com",
+    projectId: "yojak-a1d48",
+    storageBucket: "yojak-a1d48.firebasestorage.app",
+    messagingSenderId: "792519065578",
+    appId: "1:792519065578:web:e6129c66ec6a96effebc93"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+console.log("✅ Teacher Portal Connected");
+
+try {
+
+    const querySnapshot = await getDocs(collection(db, "messages"));
+
+    console.log("📩 Feedback received:");
+
+
+const container = document.getElementById("feedbackContainer");
+
+querySnapshot.forEach((doc) => {
+
+ const data = doc.data();
+
+
+const messageId = doc.id;
+
+
+
+if (!data.teacher || !data.message) {
+    return;
+}
+
+    container.innerHTML += `
+
+
+<div class="feedback-card" data-id="${messageId}">
+
+
+
+    <div class="feedback-header">
+        <h3>${data.teacher}</h3>
+        <span class="badge">New Feedback</span>
+    </div>
+
+    <div class="student-details">
+        <b>Name:</b> ${data.fullname || "Anonymous"}<br>
+        <b>Centre:</b> ${data.centre || "Not Provided"}<br>
+        <b>DOB:</b> ${data.dob || "Not Provided"}
+    </div>
+
+    <div class="message-box">
+        ${data.message}
+    </div>
+
+    <textarea placeholder="Write your reply..."></textarea>
+
+    <button onclick="sendReply(this, '${messageId}')">
+        Send Reply
+    </button>
+
+    <div class="reply-box"></div>
+
+</div>
+
+`;
+
+});
+
+
+
+} catch (error) {
+
+    console.error(error);
+
+}
+
+
+window.sendReply = async function(button, messageId){
+
+    const card = button.closest(".feedback-card");
+
+    const textarea = card.querySelector("textarea");
+
+    const reply = textarea.value.trim();
+
+    if(reply === ""){
+
+        alert("Please write a reply.");
+
+        return;
+
+    }
+
+    try{
+
+        await updateDoc(doc(db, "messages", messageId), {
+
+            reply: reply,
+            replied: true
+
+        });
+
+        alert("✅ Reply sent!");
+
+        textarea.value = "";
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        alert("Failed to send reply.");
+
+    }
+
+}
+
+
+</script>
+
+</body>
+</html>
