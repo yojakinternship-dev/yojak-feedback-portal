@@ -144,7 +144,7 @@ button:hover{
 
 <div class="card">
 
-<h1>📩 Student Feedback & Support Portal</h1>
+<h1>Student Feedback & Support Portal</h1>
 
 <p class="subtitle">
 विद्यार्थी अभिप्राय आणि सहाय्य पोर्टल
@@ -186,11 +186,8 @@ Select Teacher / Mentor / शिक्षक किंवा मार्गद�
 
 <select id="teacher">
     <option value="">Select...</option>
-    <option value="ngo_member_1">NGO Member 1</option>
-    <option value="ngo_member_2">NGO Member 2</option>
-    <option value="ngo_member_3">NGO Member 3</option>
-    <option value="ngo_member_4">NGO Member 4</option>
-    <option value="ngo_member_5">NGO Member 5</option>
+    <option value="Laxmi">Laxmi</option>
+    <option value="Rohit">Rohit</option>
 </select>
 </select>
 
@@ -295,10 +292,10 @@ window.sendMessage = async function () {
     const message = document.getElementById("message").value;
 
     // Validation
-    if (teacher === "Select...") {
-        alert("Please select a teacher.");
-        return;
-    }
+    if(teacher === "") {
+    alert("Please select a teacher.");
+    return;
+}
 
     if (message.trim() === "") {
         alert("Please enter your feedback.");
@@ -306,8 +303,8 @@ window.sendMessage = async function () {
     }
 
     try {
-
-        
+const expiresAt = new Date();
+expiresAt.setMonth(expiresAt.getMonth() + 1);
 await addDoc(collection(db, "messages"), {
     teacher,
     fullname,
@@ -316,11 +313,12 @@ await addDoc(collection(db, "messages"), {
     message,
 
     reply: "",
-    replied: false,
+replied: false,
+viewed: false,
 
-    timestamp: serverTimestamp()
+timestamp: serverTimestamp(),
+expiresAt: expiresAt
 });
-
 
 
         document.getElementById("successMessage").innerHTML =

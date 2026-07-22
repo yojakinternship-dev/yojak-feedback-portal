@@ -157,12 +157,12 @@ For authorized teachers and mentors only.
 Please sign in using your registered credentials.
 </p>
 
-<label>Email Address</label>
+<label>Username</label>
 
 <input
-type="email"
-id="email"
-placeholder="Enter your email">
+type="text"
+id="Username"
+placeholder="Enter your Username">
 
 <label>Password</label>
 
@@ -223,33 +223,38 @@ function togglePassword(){
 
 function login(){
 
-    const email = document.getElementById("email").value.trim();
+    const Username = document.getElementById("Username").value.trim();
     const password = document.getElementById("password").value.trim();
 
-    const demoEmail = "teacher@yojak.org";
-    const demoPassword = "teacher123";
-
-    if(email === "" || password === ""){
-
-        document.getElementById("errorMessage").innerHTML =
-        "Please enter your email and password.";
-
-        return;
-
+ const users = [
+    {
+        username: "Laxmi",
+        password: "LS1"
+    },
+    {
+        username: "Rohit",
+        password: "RS1"
     }
+];
 
-    if(email === demoEmail && password === demoPassword){
+const user = users.find(
+    u => u.username === Username &&
+         u.password === password
+);
 
-        window.location.href = "teacher.html";
+if(user){
 
-    }
+    // Remember who logged in
+    localStorage.setItem("loggedInUser", user.username);
 
-    else{
+    window.location.href = "teacher.html";
 
-        document.getElementById("errorMessage").innerHTML =
-        "❌ Invalid email or password.";
+}else{
 
-    }
+    document.getElementById("errorMessage").innerHTML =
+    "Invalid username or password.";
+
+}
 
 }
 

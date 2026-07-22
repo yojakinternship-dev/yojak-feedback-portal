@@ -80,14 +80,53 @@ button:hover{
     background:#1d4ed8;
 }
 
+.delete-btn{
+    width:auto;
+    margin-top:15px;
+    padding:8px 18px;
+    background:#dc2626;
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.delete-btn:hover{
+    background:#b91c1c;
+}
+
+
 .result{
     margin-top:30px;
-    padding:20px;
-    border-radius:12px;
+    display:none;
+}
+
+.feedback-card{
     background:#f8fafc;
     border-left:5px solid #2563eb;
-    display:none;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
     line-height:1.8;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.time{
+    color:#666;
+    font-size:13px;
+    font-weight:normal;
+}
+
+.feedback-card hr{
+    border:none;
+    border-top:1px solid #ddd;
+    margin:18px 0;
 }
 
 .footer{
@@ -148,7 +187,11 @@ getFirestore,
 collection,
 query,
 where,
-getDocs
+getDocs,
+orderBy,
+updateDoc,
+doc,
+serverTimestamp
 }
 from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
@@ -176,7 +219,7 @@ const dob=document.getElementById("dob").value;
 
 const result=document.getElementById("result");
 
-const q=query(
+const q = query(
 
 collection(db,"messages"),
 
@@ -184,53 +227,93 @@ where("fullname","==",fullname),
 
 where("centre","==",centre),
 
-where("dob","==",dob)
+where("dob","==",dob),
+
+orderBy("timestamp", "desc")
 
 );
 
 const querySnapshot=await getDocs(q);
+console.log(querySnapshot.size);
 
 if(querySnapshot.empty){
 
-result.style.display="block";
-
-result.innerHTML="<b>❌ No feedback found.</b>";
-
-return;
+    result.style.display="block";
+    result.innerHTML="<b>❌ No feedback found.</b>";
+    return;
 
 }
+
+result.style.display = "block";
+result.innerHTML = "";
 
 querySnapshot.forEach((doc)=>{
 
 const data=doc.data();
+const messageId = doc.id;
+if (data.viewed) {
+    return;
+}
+const teacherName = data.teacher || "Unknown Teacher";
+const submittedTime = data.timestamp
+    ? data.timestamp.toDate().toLocaleString()
+    : "Unknown";
+
+const replyTime = data.replyTimestamp
+    ? data.replyTimestamp.toDate().toLocaleString()
+    : "";
 
 result.style.display="block";
 
 if(!data.replied){
 
-result.innerHTML=`
-<h3>⏳ Awaiting Reply</h3>
-Your teacher hasn't replied yet.
+result.innerHTML += `
+<div class="feedback-card">
+
+<div class="row">
+    <span>Query</span>
+    <span class="time">${submittedTime}</span>
+</div>
+
+<p>${data.message}</p>
+
+<hr>
+
+<b>Status</b>
+
+<p>⏳ Awaiting teacher response</p>
+
+</div>
 `;
 
 }
 
 else{
 
-result.innerHTML=`
+result.innerHTML += `
+<div class="feedback-card">
 
-<h3>✅ Teacher Reply</h3>
-
-<b>Your Feedback</b>
+<div class="row">
+    <span>Query</span>
+    <span class="time">${submittedTime}</span>
+</div>
 
 <p>${data.message}</p>
 
-<br>
+<hr>
 
-<b>Teacher's Reply</b>
+<div class="row">
+    <span>Response by ${teacherName}</span>
+    <span class="time">${replyTime}</span>
+</div>
 
 <p>${data.reply}</p>
 
+<button class="delete-btn" onclick="deleteReply('${messageId}', this)">
+    Delete
+</button>
+
+</div>
 `;
 
 }
@@ -238,6 +321,33 @@ result.innerHTML=`
 });
 
 }
+
+
+
+window.deleteReply = async function(messageId, button){
+
+    try{
+
+        await updateDoc(doc(db, "messages", messageId), {
+
+            viewed: true,
+            viewedTimestamp: serverTimestamp()
+
+        });
+
+        button.closest(".feedback-card").remove();
+
+    }
+
+    catch(error){
+
+        console.error(error);
+        alert("Failed to mark as viewed.");
+
+    }
+
+}
+
 
 </script>
 

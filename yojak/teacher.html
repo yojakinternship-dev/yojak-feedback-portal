@@ -169,7 +169,7 @@ button:hover{
 
 <div class="card">
 
-<h1>📩 Teacher Feedback Review Portal</h1>
+<h1 id="welcomeHeading"></h1>
 
 <p class="subtitle">
 Teacher & Mentor Dashboard
@@ -205,13 +205,24 @@ Student feedback submitted through the portal will appear here.
 </div>
 <script type="module">
 
+const loggedInUser = localStorage.getItem("loggedInUser");
+
+if (!loggedInUser) {
+    window.location.href = "login.html";
+}
+
+document.getElementById("welcomeHeading").innerHTML =
+`👋 Welcome, ${loggedInUser}`;
+
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
 import {
     getFirestore,
     collection,
     getDocs,
     doc,
-    updateDoc
+    updateDoc,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -240,6 +251,16 @@ const container = document.getElementById("feedbackContainer");
 querySnapshot.forEach((doc) => {
 
  const data = doc.data();
+const submittedTime = data.timestamp
+    ? `${data.timestamp.toDate().toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+      })}, ${data.timestamp.toDate().toLocaleTimeString("en-IN", {
+          hour: "2-digit",
+          minute: "2-digit"
+      })}`
+    : "Just now";
 
 
 const messageId = doc.id;
@@ -249,6 +270,13 @@ const messageId = doc.id;
 if (!data.teacher || !data.message) {
     return;
 }
+if (data.teacher !== loggedInUser) {
+    return;
+}
+ if (data.replied) {
+    return;
+}
+
 
     container.innerHTML += `
 
@@ -259,7 +287,7 @@ if (!data.teacher || !data.message) {
 
     <div class="feedback-header">
         <h3>${data.teacher}</h3>
-        <span class="badge">New Feedback</span>
+        <span class="badge">${submittedTime}</span>
     </div>
 
     <div class="student-details">
@@ -315,14 +343,15 @@ window.sendReply = async function(button, messageId){
 
         await updateDoc(doc(db, "messages", messageId), {
 
-            reply: reply,
-            replied: true
+    reply: reply,
+    replied: true,
+    replyTimestamp: serverTimestamp()
 
-        });
+});
 
-        alert("✅ Reply sent!");
+     alert("Reply sent!");
 
-        textarea.value = "";
+card.remove();
 
     }
 
